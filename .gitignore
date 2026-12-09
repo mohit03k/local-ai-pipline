@@ -1,0 +1,32 @@
+# Python bytecode and virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# Build artifacts and tool caches
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+.coverage
+htmlcov/
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+.aws/
+
+# Local audio inputs and generated transcripts
+# *.mp3
+# transcript_*.txt
+
+# Download metadata and OS files
+*:Zone.Identifier
+.DS_Store
+Thumbs.db
