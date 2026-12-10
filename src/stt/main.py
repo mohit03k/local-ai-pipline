@@ -1,8 +1,31 @@
 import time
-
+import ctypes
+import sys
+from pathlib import Path
 from faster_whisper import WhisperModel
 
 AUDIO = "../../The_Art_of_Finding_Businesses_to_Buy.mp3"
+
+
+def load_nvidia_libs():  # use this default loader function, other wise  u would have to export="" lib on every new terminal session
+    if sys.platform != "linux":
+        return
+    try:
+        import nvidia.cublas.lib
+        import nvidia.cudnn.lib
+
+        for mod in (nvidia.cublas.lib, nvidia.cudnn.lib):
+            for path_str in mod.__path__:
+                for so_file in sorted(Path(path_str).glob("*.so*")):
+                    try:
+                        ctypes.CDLL(str(so_file), mode=ctypes.RTLD_GLOBAL)
+                    except OSError:
+                        pass
+    except ImportError:
+        pass
+
+
+load_nvidia_libs()
 
 
 def transcribe(size, compute_type, device="cuda"):
@@ -30,4 +53,10 @@ def transcribe(size, compute_type, device="cuda"):
     del model  # free vram.
 
 
-transcribe("small", "float16")
+# transcribe("small", "float16")
+
+# using medium model with int8_float16. means. store the model weights in half(int8) so memory can load it. but processes/math is done
+# float 16 int to preserve accuracy
+transcribe(
+    "medium", "int8_float16"
+)  # for first time . this will download the whipser model from HF. so it might take some time
