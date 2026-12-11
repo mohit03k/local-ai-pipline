@@ -1,0 +1,38 @@
+## Implmentation
+
+- **Model:** qwen2.5-coder 3B
+
+## Results
+
+#### Task A: Write a function that reads a CSV and totals a column
+
+**Status:** Code passes and working correct. Model gave the correct code which produces
+  right answer, which is `218163` according to [Sales_CSV](./sales_100.csv)
+
+#### Task B: Find and fix the bug in a short code snippet 
+
+ [Task File](./task_b.ts) (original buggy code)
+
+ **Goal**: Identify and fix a negative-balance edge case when applying a flat $20 discount (SAVE20) to a $10 cart before tax calculation.
+
+ **Status**: Model hallucinated or failed.
+
+- Missed Root Cause: Failed to catch that subtotal - 20 produces a negative number (-10) when the subtotal is smaller than the flat 
+discount, resulting in negative tax (-11). It did not apply a floor/clamp (Math.max(0, subtotal - 20)).
+
+- Model Assumed "SAVE20" meant a 20% percentage discount (subtotal * 0.20) instead of preserving the $20 flat discount requirement.
+
+`Note`: I tried giving model a different buggy code also and it hallucinated again and tried to fix on something else. Maybe with more context about the code or project, model might give better answers.
+
+
+#### Task C: Write a SQL query that returns the top 5 customers by revenue.
+
+**Status:** Model gave correct response. The query works and gives correct results.
+
+The query model gave:
+```sql
+SELECT customer_id, customer_name, revenue
+FROM customers
+ORDER BY revenue DESC
+LIMIT 5;
+```
