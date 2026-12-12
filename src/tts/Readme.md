@@ -15,12 +15,6 @@
 | Peak GPU memory usage | 1068 MiB |
 | Audio output | `summary.wav` |
 
-
-## Observations
-- Naturalness:
-- Pronunciation:
-- Overall quality:
-
 ## Observations
 
 - **Clarity:** The generated voice pronounced the words clearly and was easy to understand.
