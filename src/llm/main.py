@@ -36,7 +36,7 @@ print(
     f"\nSummary: {response_1['eval_count']} tokens at {tps:.1f} tok/s, {elapsed1:.1f}s"
 )
 
-# 2 - Converte summary to spoken script. for tts (kokoro).
+# 2 - convert summary to spoken script. for tts (kokoro).
 
 spoken_prompt = f"""
 Rewrite this summary as a short spoken script for a listener.

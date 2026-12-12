@@ -24,6 +24,7 @@ htmlcov/
 
 # Local audio inputs and generated transcripts
 src/tts/outputs/*.wav
+src/pipeline/outputs/*wav
 # transcript_*.txt
 
 # Download metadata and OS files
