@@ -1,0 +1,44 @@
+## Implementation
+
+### **Model:** qwen2.5-vl:3b
+
+- Tried running this model it took around 3gb vram usage, and failed to load the
+  image [Invoice](./invoice-sample.png) so reduced the size using pillow and
+  then it gave this JSON, which is correct and matches the details in invoice.
+
+```
+{
+  "company_name": "Sliced Invoices",
+  "date": "January 25, 2016",
+  "line_items": [
+    {
+      "description": "Web Design",
+      "quantity": "1.00",
+      "unit_price": "$85.00",
+      "amount": "$85.00"
+    }
+  ],
+  "subtotal": "85.00",
+  "tax": "8.50",
+  "total": "93.50"
+}
+
+```
+
+### **Model:** moondream:1.8b
+
+- JSON mode failed: repetition loop, invented keys, JSON never closed.
+- Only a caption-style prompt worked, with mostly wrong output.
+
+| Field | Actual | moondream | Correct? |
+|---|---|---|---|
+| Company | Sliced Invoices | StedinVoes | No |
+| Date | January 25, 2016 | January 25, 2016 | Yes |
+| Total | $93.50 | $12,056.00 | No |
+| Line items, subtotal, tax | present | not returned | No |
+
+**Result: 1 of 5 correct** (Qwen: all correct). Time ~2.1 s, peak VRAM: 2174 MiB.
+
+**Why:** only 1.8B parameters, a low-resolution image input, and hallucination (the total looks copied from the invoice number).
+
+**Takeaway:** faster and lighter, but unusable for dense document extraction.
