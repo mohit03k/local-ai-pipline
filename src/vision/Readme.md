@@ -1,12 +1,12 @@
 ## Implementation
 
-### **Model:** qwen2.5-vl:3b
+### **Model:** <u>Qwen2.5-vl 3B</u>
 
 - Tried running this model it took around 3gb vram usage, and failed to load the
   image [Invoice](./invoice-sample.png) so reduced the size using pillow and
   then it gave this JSON, which is correct and matches the details in invoice.
 
-```
+```json
 {
   "company_name": "Sliced Invoices",
   "date": "January 25, 2016",
@@ -25,7 +25,7 @@
 
 ```
 
-### **Model:** moondream:1.8b
+### **Model:** <u>Moondream:1.8B</u>
 
 - JSON mode failed: repetition loop, invented keys, JSON never closed.
 - Only a caption-style prompt worked, with mostly wrong output.

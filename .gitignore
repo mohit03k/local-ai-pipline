@@ -23,7 +23,7 @@ htmlcov/
 .aws/
 
 # Local audio inputs and generated transcripts
-# *.mp3
+src/tts/outputs/*.wav
 # transcript_*.txt
 
 # Download metadata and OS files
