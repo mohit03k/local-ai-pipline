@@ -1,6 +1,7 @@
 ## Implmentation
 
 - **Model:** qwen2.5-coder 3B
+- **Quantization:** Q4_K_M
 
 ## Results
 

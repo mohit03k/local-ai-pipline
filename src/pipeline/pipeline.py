@@ -54,7 +54,7 @@ def audio_to_transcript(size, compute_type, device="cuda"):
     torch.cuda.empty_cache()
 
 
-def transcript_to_summary(prompt):
+def transcript_to_summary(prompt, cpu: bool = False):
     response = requests.post(
         ENDPOINT,
         json={
@@ -64,7 +64,9 @@ def transcript_to_summary(prompt):
             "options": {
                 "num_ctx": 8192,
                 "temperature": 0.3,
-                # "num_gpu": 0,  # Forces 0 layers onto the GPU
+                **(
+                    {"num_gpu": 0} if cpu else {}
+                ),  # "num_gpu": 0, Forces 0 layers onto the GPU
             },
         },
     ).json()
@@ -113,6 +115,7 @@ start = time.perf_counter()
 # 1. speech-to-text
 audio_to_transcript(whisper_model_size, "int8", "cuda")
 stt_time = time.perf_counter() - start
+print(f"STT completed in {stt_time:.2f} seconds")
 
 # 2. generate summary
 transcript = Path(f"./transcript_{whisper_model_size}.txt").read_text(encoding="utf-8")
@@ -133,13 +136,16 @@ Transcript:
     {transcript}
 """
 start = time.perf_counter()
+# summary = transcript_to_summary(summary_prompt, True) # use cpu
 summary = transcript_to_summary(summary_prompt)
 llm_time = time.perf_counter() - start
+print(f"LLM completed in {llm_time:.2f} seconds")
 
 # 3. Text-to speech
 start = time.perf_counter()
 summary_to_audio()  # default uses gpu
 tts_time = time.perf_counter() - start
+print(f"TTS completed in {tts_time:.2f} seconds")
 
 total_time = time.perf_counter() - total_start
 # print("\n--- CPU Pipeline Results ---")
