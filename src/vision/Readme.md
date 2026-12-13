@@ -2,6 +2,18 @@
 
 ### **Model:** <u>Qwen2.5-vl 3B</u>
 
+Run from the repository root with Ollama running and the Python `ollama` package installed:
+
+```bash
+ollama pull qwen2.5vl:3b
+python src/vision/main.py
+```
+
+The script uses `invoice_small.png`, requests JSON fields, and prints the response,
+output token count, completion reason, and elapsed time. Check the response against
+the invoice below. Record peak VRAM separately with `nvidia-smi`; use
+`ollama show qwen2.5vl:3b` to check the installed model's quantization.
+
 - Tried running this model it took around 3gb vram usage, and failed to load the
   image [Invoice](./invoice-sample.png) so reduced the size using pillow and
   then it gave this JSON, which is correct and matches the details in invoice.
