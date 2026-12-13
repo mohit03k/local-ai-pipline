@@ -104,3 +104,21 @@ python3 pipeline.py
 - Outputs, including the transcript and summary, are saved for easier debugging and reproducibility.
 - The final spoken summary is saved as `summary.wav`.
 - Peak GPU memory observed during the GPU run was 3515 MiB, which is close to the laptop's 4 GB VRAM capacity.
+
+
+## Larger Model Experiment
+
+I also tested Qwen 2.5 7B using Ollama, to explore the limits of the laptop's 4 GB VRAM.
+
+| Metric | Result |
+|---|---:|
+| Model | Qwen 2.5 7B |
+| Model size | 5.2 GB |
+| Processor allocation | 55% CPU / 45% GPU |
+| Peak GPU memory observed | 2294 MiB |
+| Generation speed | 8.04 tokens/second |
+
+The model did not fit entirely in VRAM, so Ollama automatically split execution between the CPU and GPU. 
+This allowed the larger model to run using partial GPU offloading.
+
+- The Output observed was slow as u can see in results `tokens/sec` number.
