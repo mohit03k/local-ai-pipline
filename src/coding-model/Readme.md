@@ -4,6 +4,16 @@
 
 ## Results
 
+| Task | Response time (total duration) | Peak VRAM | Result |
+|---|---:|---:|---|
+| A: CSV column total | 5.744 s | 2154 MiB | Pass |
+| B: Bug fix | 3.947 s | 2156 MiB | Fail |
+| C: Top 5 customers SQL | 2.448 s | 2156 MiB | Pass |
+
+**Overall: 2 of 3 tasks passed.** Times are Ollama `--verbose` total durations,
+including model loading, prompt processing, and response generation, rather than
+execution time of the generated code. Peak VRAM was observed using `nvidia-smi`.
+
 #### Task A: Write a function that reads a CSV and totals a column
 
 **Status:** Code passes and working correct. Model gave the correct code which produces

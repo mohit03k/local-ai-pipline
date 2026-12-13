@@ -108,17 +108,19 @@ python3 pipeline.py
 
 ## Larger Model Experiment
 
-I also tested Qwen 2.5 7B using Ollama, to explore the limits of the laptop's 4 GB VRAM.
+To explore the limits of the laptop's 4 GB VRAM, tested larger versions of Qwen 2.5 using Ollama.
 
-| Metric | Result |
-|---|---:|
-| Model | Qwen 2.5 7B |
-| Model size | 5.2 GB |
-| Processor allocation | 55% CPU / 45% GPU |
-| Peak GPU memory observed | 2294 MiB |
-| Generation speed | 8.04 tokens/second |
+| Metric | Qwen 2.5 7B | Qwen 2.5 14B |
+|---|---:|---:|
+| Model size | 5.2 GB | 10.0 GB |
+| Processor allocation | 55% CPU / 45% GPU | 77% CPU / 23% GPU |
+| Peak GPU memory observed | 2294 MiB | 2272 MiB |
+| Generation speed | 8.04 tokens/second | 2.99 tokens/second |
+| Result | Successful | Successful |
 
-The model did not fit entirely in VRAM, so Ollama automatically split execution between the CPU and GPU. 
-This allowed the larger model to run using partial GPU offloading.
+Both models ran despite exceeding the laptop's 4 GB VRAM capacity. Ollama automatically distributed model execution between the CPU and GPU through 
+partial GPU offloading.
 
-- The Output observed was slow as u can see in results `tokens/sec` number.
+The 14B model required more CPU offloading, which reduced generation speed from 8.04 to 2.99 tokens per second compared to the 7B model.
+
+**Observation:** The largest model I successfully tested was Qwen 2.5 14B. It ran with partial GPU offloading, demonstrating that models larger than available VRAM can still run on the laptop, although at a lower generation speed.
