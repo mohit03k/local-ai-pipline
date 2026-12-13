@@ -2,6 +2,12 @@
 
 ### **Model:** <u>Qwen2.5-vl 3B</u>
 
+| Metric | Result |
+|---|---:|
+| Quantization | Q4_K_M |
+| Total elapsed time | 16.3 s |
+| Peak GPU memory observed (`nvidia-smi`) | 2844 MiB |
+
 Run from the repository root with Ollama running and the Python `ollama` package installed:
 
 ```bash

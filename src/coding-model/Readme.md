@@ -23,14 +23,16 @@ execution time of the generated code. Peak VRAM was observed using `nvidia-smi`.
 
  [Task File](./task_b.ts) (original buggy code)
 
+ [Model-generated attempt](./task_b_model.ts) (preserved as generated, including its incorrect output comment)
+
  **Goal**: Identify and fix a negative-balance edge case when applying a flat $20 discount (SAVE20) to a $10 cart before tax calculation.
 
  **Status**: Model hallucinated or failed.
 
 - Missed Root Cause: Failed to catch that subtotal - 20 produces a negative number (-10) when the subtotal is smaller than the flat 
-discount, resulting in negative tax (-11). It did not apply a floor/clamp (Math.max(0, subtotal - 20)).
+discount, resulting in tax of -1 and a final total of -11. It did not apply a floor/clamp (Math.max(0, subtotal - 20)).
 
-- Model Assumed "SAVE20" meant a 20% percentage discount (subtotal * 0.20) instead of preserving the $20 flat discount requirement.
+- The generated attempt keeps the same subtraction bug. Its comment claims "Expected: 10, Actual: 11", but the calculation returns -11; the required result is 0.
 
 `Note`: I tried giving model a different buggy code also and it hallucinated again and tried to fix on something else. Maybe with more context about the code or project, model might give better answers.
 
