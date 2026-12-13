@@ -1,4 +1,6 @@
 from pathlib import Path
+import gc
+import torch
 import soundfile as sf
 import numpy as np
 import sys
@@ -8,7 +10,7 @@ from kokoro import KPipeline
 import time, requests
 
 
-ENDPOINT = "http://localhost:11434/v1/chat/completions"
+ENDPOINT = "http://localhost:11434/api/chat"  # using this endpoint since on OpenaAi compatible api "num_option " maybe not applied, hence it was gpu vram.
 AUDIO = "../../The_Art_of_Finding_Businesses_to_Buy.mp3"
 
 
@@ -34,7 +36,7 @@ load_nvidia_libs()
 
 
 def audio_to_transcript(size, compute_type, device="cuda"):
-    model = WhisperModel(size, device="cuda", compute_type=compute_type)
+    model = WhisperModel(size, device=device, compute_type=compute_type)
 
     segments, info = model.transcribe(AUDIO, vad_filter=True, beam_size=5)
 
@@ -48,6 +50,8 @@ def audio_to_transcript(size, compute_type, device="cuda"):
         f.write(text)
 
     del model  # free vram.
+    gc.collect()
+    torch.cuda.empty_cache()
 
 
 def transcript_to_summary(prompt):
@@ -57,22 +61,27 @@ def transcript_to_summary(prompt):
             "model": "qwen2.5:3b",
             "messages": [{"role": "user", "content": prompt}],
             "stream": False,
-            "options": {"num_ctx": 8192, "temperature": 0.3},
+            "options": {
+                "num_ctx": 8192,
+                "temperature": 0.3,
+                # "num_gpu": 0,  # Forces 0 layers onto the GPU
+            },
         },
     ).json()
 
-    content = response["choices"][0]["message"]["content"]
+    content = response["message"]["content"]
 
     Path("summary.txt").write_text(content, encoding="utf-8")
 
     return content
 
 
-def summary_to_audio():
+def summary_to_audio(device="cuda"):
     output_dir = Path("outputs")  # defines the path. For multiple .wav chunk audio
     output_dir.mkdir(exist_ok=True)  # actually created the path. doesnt crash if exists
-
-    pipeline = KPipeline(lang_code="a")
+    for file in output_dir.glob("*.wav"):
+        file.unlink()
+    pipeline = KPipeline(lang_code="a", device=device)
     summary_text = Path("./summary.txt").read_text(encoding="utf-8")
     generator = pipeline(summary_text, voice="am_adam")
 
@@ -97,12 +106,16 @@ def summary_to_audio():
     sf.write("summary.wav", combined, sample_rate)  # type: ignore
 
 
+whisper_model_size = "small"
+
+total_start = time.perf_counter()
 start = time.perf_counter()
-# 1. create transcript
-audio_to_transcript("medium", "int8_float16")
+# 1. speech-to-text
+audio_to_transcript(whisper_model_size, "int8", "cuda")
+stt_time = time.perf_counter() - start
 
 # 2. generate summary
-transcript = open("./transcript_medium.txt", encoding="utf-8").read()
+transcript = Path(f"./transcript_{whisper_model_size}.txt").read_text(encoding="utf-8")
 
 summary_prompt = f"""
 Summarize the following transcript into exactly 5 key points
@@ -119,12 +132,19 @@ Requirements:
 Transcript:
     {transcript}
 """
-
+start = time.perf_counter()
 summary = transcript_to_summary(summary_prompt)
+llm_time = time.perf_counter() - start
 
-# 3. generate spoken summary
+# 3. Text-to speech
+start = time.perf_counter()
+summary_to_audio()  # default uses gpu
+tts_time = time.perf_counter() - start
 
-summary_to_audio()
-end = time.perf_counter() - start
-
-print("time took:", end)
+total_time = time.perf_counter() - total_start
+# print("\n--- CPU Pipeline Results ---")
+print("\n--- GPU Pipeline Results ---")
+print(f"STT time:   {stt_time:.2f} seconds")
+print(f"LLM time:   {llm_time:.2f} seconds")
+print(f"TTS time:   {tts_time:.2f} seconds")
+print(f"Total time: {total_time:.2f} seconds")
