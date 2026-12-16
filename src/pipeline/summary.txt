@@ -1,14 +1,10 @@
-Point one: The speaker explains that finding businesses for sale can be done through marketplaces, curated platforms, and off-market channels. Marketplaces like Biz Buy Sell have self-reported listings, while curated platforms like Acquire.com manually verify the businesses.
-
-Point two: The speaker recommends using curated platforms like Acquire.com to find businesses that meet specific criteria, such as SaaS businesses and mobile apps, with a revenue multiple of 4x or less and a profit multiple of 5x or less.
-
-Point three: Off-market deal sourcing is crucial for finding businesses that are not listed on marketplaces. The most common method is direct outreach, where one reaches out to potential sellers directly.
-
-Point four: The speaker suggests building a list of potential sellers by focusing on a specific category and using various methods to gather contact information, such as scraping app stores, using Google Maps, and finding industry lists and trade committees.
-
-Point five: The speaker advises sending out a large number of emails and focusing on getting a reply rather than the specifics of the business and price during the initial outreach.
-
+Point one: The speaker discusses finding businesses for sale, starting with marketplaces like Acquire.com where businesses are self-reported and curated platforms like Empire Flippers that manually verify revenue and profitability.
+Point two: The speaker emphasizes the importance of finding a business that aligns with your criteria, such as being a SaaS business or mobile app, with specific revenue and profit multiples, and a minimum of 100 customers.
+Point three: The speaker highlights the role of brokers in the acquisition ecosystem, noting that they often have incentives to sell quickly and for the highest price, which may not be in the best interest of the buyer or seller.
+Point four: The speaker explains that off-market deal sourcing is crucial, and the most typical way to do this is through direct outreach, where you ask potential sellers if they are interested in selling their business and what valuation they are looking for.
+Point five: The speaker provides guidance on how to build a list of potential sellers, focusing on one category and using various resources to compile a list of 100 different businesses and their owners in that category.
 Action items:
-- Research and compile a list of potential sellers in a specific category.
-- Practice crafting emails to reach out to potential sellers.
-- Prepare for initial calls with potential sellers to understand their businesses and build trust.
+1. Research marketplaces and curated platforms like Acquire.com and Empire Flippers to find businesses for sale.
+2. Develop a list of potential sellers by focusing on a specific category and using various resources to compile a list of 100 different businesses and their owners.
+3. Practice crafting a compelling email to reach out to potential sellers, including information about yourself, why you are interested in buying their business, and asking for a conversation.
+4. Engage with potential sellers by understanding their business and showing why they should trust you and why you are interested in their business.

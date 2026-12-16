@@ -1,7 +1,7 @@
 ## Preview
 
-[![Demo GIF](./assets/pipeline.gif)](https://www.loom.com/share/7bc24e469d1c42ecb679cd16ed8d4be2)
-[Watch the pipeline demo](https://www.loom.com/share/7bc24e469d1c42ecb679cd16ed8d4be2)
+[![Demo GIF](./assets/pipeline.gif)](https://www.loom.com/share/68777001ba994eef998e76717a21b044)
+[Watch the pipeline demo](https://www.loom.com/share/68777001ba994eef998e76717a21b044)
 
 ## Setup
 
